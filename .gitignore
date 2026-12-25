@@ -1,0 +1,32 @@
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.lnk
+.DS_Store
+
+# Temporary & backup files
+*.tmp
+*.bak
+*.swp
+*.swo
+*.orig
+*.old
+*.pending
+*~
+
+# Python / local test caches
+__pycache__/
+*.py[cod]
+*.pytest_cache/
+.venv/
+
+# Local REFramework runtime data & logs (never commit player saves/logs)
+reframework/data/
+re2_framework_log.txt
+reframework_crash.dmp
+*.log
+
+# Local release archives (attach built archives to GitHub Releases instead)
+*.zip
+*.7z
