@@ -4,11 +4,11 @@
   <img src="media/cover.png" alt="Smart Difficulty — Dragon's Dogma 2 Modular Difficulty Overhaul" width="100%" />
 </p>
 
-**Smart Difficulty (v1.4.8)** is a modular difficulty overhaul for **Dragon's Dogma 2** powered by **REFramework** that keeps combat dangerous as your Arisen grows stronger, without replacing the game's core combat system.
+**Smart Difficulty (v1.4.9)** is a modular difficulty overhaul for **Dragon's Dogma 2** powered by **REFramework** that keeps combat dangerous as your Arisen grows stronger, without replacing the game's core combat system.
 
 All features are optional and configurable in the **REFramework > Smart Difficulty** menu. Settings are saved automatically.
 
-**Download:** Grab `Smart_Difficulty_1.4.8_Fluffy.7z` and verify integrity with `MANIFEST_v1.4.8_SHA256.json` in the **Releases → `v1.4.8`** section.
+**Download:** Grab `Smart_Difficulty_1.4.9_Fluffy.7z` and verify integrity with `MANIFEST_v1.4.9_SHA256.json` in the **Releases → `v1.4.9`** section.
 
 ---
 
@@ -35,7 +35,7 @@ All features are optional and configurable in the **REFramework > Smart Difficul
 
 ### 4. Smart Aggression, Defense & Bestiary AI Delegation
 - Alpha, Veteran, and Grunt roles, coordinated packs, adaptive defenses, and knockdown resistance. Boss Rage and Exhaustion states add pressure without constant AI rewrites.
-- **Standard Smart Aggression** works without Bestiary, retaining Smart Difficulty's native AI aggression mechanics and boss state handling.
+- **Standard Smart Aggression** works without Bestiary, using Smart Difficulty's own lightweight clean-room runtime `app.ThinkTableData` scaler (`think_runtime.lua`) for Alpha/Veteran mobs and boss state handling.
 - **Smart Aggression + Bestiary** is an optional separate mode: Smart Difficulty retains its difficulty mechanics while Bestiary controls its own enemy AI and movesets, avoiding overlapping behavior modifications.
 
 > **Bestiary is a separate mod and is NOT included.** Download and install it separately: [Bestiary on Nexus Mods](https://www.nexusmods.com/dragonsdogma2/mods/1196).  
@@ -44,8 +44,11 @@ All features are optional and configurable in the **REFramework > Smart Difficul
 ### 5. Smart Pawn Defense
 - Pawns make better defensive choices: exhausted Pawns retreat, Fighters and Warriors guard more readily, and ranged vocations favor evasive movement.
 
-### 6. Smart Progression
-- Logarithmic EXP/DCP scaling based on enemy deduced level: full rewards for appropriate challenges, reduced farming rewards when overleveled, and a **25% minimum reward for bosses and minibosses**. Quest EXP is doubled; rental Pawns are untouched.
+### 6. Smart Progression (XP-Only, `0–2`)
+- Logarithmic EXP scaling based on enemy deduced level (**Vocation/DCP is always vanilla**; rental Pawns are untouched):
+  - **`0` — Off:** Native vanilla EXP and DCP.
+  - **`1` — Standard XP:** Normal mobs scale down to `1` EXP when overleveled; Bosses & Minibosses keep a **25% minimum reward**; **Quest EXP is 2×**.
+  - **`2` — Hardcore XP:** Smoothly rescaled curve down to a **5% minimum reward** for Bosses & Minibosses when overleveled; **Quest EXP is normal (1×)**.
 
 ### 7. Smart Debilitations
 - Status buildup responds to level differences. Stronger enemies apply conditions faster, formidable bosses remain dangerous, and civilian/quest NPCs are unaffected.
@@ -54,7 +57,7 @@ All features are optional and configurable in the **REFramework > Smart Difficul
 - Timed item use prevents instant potion spam. Food grants additional **10-minute HP or stamina buffs** outside combat, while medicines retain their original effects. Active bonuses are displayed on the HUD.
 
 ### 9. Smart Camp Supplies
-- Camping requires **80 ration points** from party inventories or storage. The planner uses low-value food first, consumes reserved supplies only when you rest, and refunds them if you abandon camp.
+- Camping requires **80 ration points** from party inventories or storage. The planner uses low-value food first, **defers fresh, aged, and dried cookable meats as secondary rations behind non-cookable items (fish, fruit, tubers, spoiled items)** to preserve meat for campfire cooking buffs, consumes reserved supplies only when you rest, and refunds them if you abandon camp.
 - You may choose between **warehouse supplies with inventory fallback** OR **inventory only**, meant for a full survival experience.
 
 ### 10. Smart Hidden Healthbar
@@ -62,9 +65,10 @@ All features are optional and configurable in the **REFramework > Smart Difficul
 
 ---
 
-## Latest Changelog (`v1.4.8`)
-- **Smart Healthbar (new, `0–2`):** `0` = normal HUD, `1` = hides enemy HP bars for a more RPG feel, `2` = same plus bosses show only their remaining diamonds (HP bar hidden).
-- **Boss & Miniboss Defense:** Bosses and minibosses now gain scaled DEF/MDEF (up to `500`) following the level curve, without affecting their existing Bestiary damage modifiers.
+## Latest Changelog (`v1.4.9`)
+- **Smart Progression (XP-Only, `0–2`):** Vocation/DCP is now always vanilla. Mode `0` = Off, Mode `1` = Standard XP (Boss/Miniboss floor `25%`, Quest EXP `2×`), Mode `2` = Hardcore XP (smooth rescaled curve down to `5%` Boss/Miniboss floor when overleveled, Quest EXP `1×`).
+- **Smart Camp Supplies (Cookable Meat Priority):** Fresh, aged, and dried cookable meats are now used only as secondary rest rations after non-cookable items (fish, fruit, tubers, spoiled items), preserving meat for campfire cooking buffs.
+- **Smart Aggression (Clean-Room Runtime AI Scaler):** Replaced static ThinkTable patch tables with a lightweight, 100% original runtime `app.ThinkTableData` scaler (`think_runtime.lua`) for Alpha/Veteran mobs in Pure Smart Aggression mode, preserving full Bestiary compatibility and strict safety exclusions.
 
 ---
 
@@ -77,7 +81,7 @@ All features are optional and configurable in the **REFramework > Smart Difficul
 ## Installation
 
 ### Fluffy Mod Manager (Recommended)
-1. Download `Smart_Difficulty_1.4.8_Fluffy.7z` from **Releases → `v1.4.8`**.
+1. Download `Smart_Difficulty_1.4.9_Fluffy.7z` from **Releases → `v1.4.9`**.
 2. Drop it into your Fluffy Mod Manager `Games/DragonsDogma2/Mods/` folder, disable any previous version, and enable **Smart Difficulty**.
 3. Launch *Dragon's Dogma 2*.
 
