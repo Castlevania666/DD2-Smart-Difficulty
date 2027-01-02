@@ -4,11 +4,11 @@
   <img src="media/cover.png" alt="Smart Difficulty — Dragon's Dogma 2 Modular Difficulty Overhaul" width="100%" />
 </p>
 
-**Smart Difficulty (v1.4.9)** is a modular difficulty overhaul for **Dragon's Dogma 2** powered by **REFramework** that keeps combat dangerous as your Arisen grows stronger, without replacing the game's core combat system.
+**Smart Difficulty (v1.4.10)** is a modular difficulty overhaul for **Dragon's Dogma 2** powered by **REFramework** that keeps combat dangerous as your Arisen grows stronger, without replacing the game's core combat system.
 
 All features are optional and configurable in the **REFramework > Smart Difficulty** menu. Settings are saved automatically.
 
-**Download:** Grab `Smart_Difficulty_1.4.9_Fluffy.7z` and verify integrity with `MANIFEST_v1.4.9_SHA256.json` in the **Releases → `v1.4.9`** section.
+**Download:** Grab `Smart_Difficulty_1.4.10_Fluffy.7z` and verify integrity with `MANIFEST_v1.4.10_SHA256.json` in the **Releases → `v1.4.10`** section.
 
 ---
 
@@ -65,10 +65,17 @@ All features are optional and configurable in the **REFramework > Smart Difficul
 
 ---
 
-## Latest Changelog (`v1.4.9`)
-- **Smart Progression (XP-Only, `0–2`):** Vocation/DCP is now always vanilla. Mode `0` = Off, Mode `1` = Standard XP (Boss/Miniboss floor `25%`, Quest EXP `2×`), Mode `2` = Hardcore XP (smooth rescaled curve down to `5%` Boss/Miniboss floor when overleveled, Quest EXP `1×`).
-- **Smart Camp Supplies (Cookable Meat Priority):** Fresh, aged, and dried cookable meats are now used only as secondary rest rations after non-cookable items (fish, fruit, tubers, spoiled items), preserving meat for campfire cooking buffs.
-- **Smart Aggression (Clean-Room Runtime AI Scaler):** Replaced static ThinkTable patch tables with a lightweight, 100% original runtime `app.ThinkTableData` scaler (`think_runtime.lua`) for Alpha/Veteran mobs in Pure Smart Aggression mode, preserving full Bestiary compatibility and strict safety exclusions.
+## Latest Changelog (`v1.4.10`)
+- **Universal Boss Collapse Kinematics (`generic_fall`):** Replaced the old fixed `+0.80..1.80s` generic collapse timer for bosses without a dedicated fall system (Medusa, Purgeners, Wight/Lich, Dullahan, Evil Eye/Vile Eye, Talos, and future `IsBoss` profiles) with articulated joint-descent tracking (`Hip`/`Spine`/`Head`, live check on `PRESS`, `0.75s` freshness, `1.60m` capsule clearance), root-Y fallback (`<= -1.3 m/s`, `3.5m` distance) for jointless orbs like Evil Eye/Vile Eye, extended observation windows (`6.5s` death / `4.5s` KO / `6.0s` airborne), and flat-corpse rejection.
+- **Griffin, Sphinx & Gagana (`ch253000`/`ch253001`/`ch253012`):** Extended airborne crash handling to midair deaths (`0.65s` recent-descent window) and added articulated grounded KO (`LargeBlownDown`, `DmgHitdownSpot`, even before `IsDown` flips) and death collapse tracking with victim deduplication across air crash, `IsDown`, and death.
+- **Chimera & Gorechimera (`ch254`):** Fixed the `0.22s < 0.25s` freshness race against the 4 Hz scan cadence (raised to `0.70s` with `dt <= 0.55` and live descent check at `PRESS` time), broadened death/KO node matching, relaxed clearance from `0.50m` to `1.10m`, extended deadlines (`6.0s` death / `3.5s` KO), and excluded severed Chimera subparts (`ch2541`/`ch2542`) from boss collapse arming.
+- **Draconid / Dragon Family Coverage (`ch257`/`ch258`):** Switched `is_drake_fall_variant` to 5-char prefixes so variants such as `ch257002`, `ch257003` (Fimbl), `ch258001`, and `ch258002` (Fallen Dragon) use `drake_fall_tick` instead of the generic fallback, raised `DRAKE_FALL_LIMIT` to `6.0s` and `DRAKE_MOTION_FRESH` to `0.55s`, and broadened death/knockdown node matching.
+- **Missing Boss Profiles Added:** Added `ch255` (Medusa family variants such as `ch255001`), `ch270` (Evil Eye), and `ch271` (Vile Eye) to `ko_boss_profiles`.
+
+### Previous Release (`v1.4.9`)
+- **Smart Progression (XP-Only, `0–2`):** DCP always vanilla; Mode `1` = Standard XP (Boss floor `25%`, Quest `2×`), Mode `2` = Hardcore XP (Boss floor `5%`, Quest `1×`).
+- **Smart Camp Supplies:** Cookable meats deferred behind non-cookable items (fish, fruit, tubers, spoiled items).
+- **Smart Aggression:** Clean-room runtime `app.ThinkTableData` scaler (`think_runtime.lua`).
 
 ---
 
@@ -81,7 +88,7 @@ All features are optional and configurable in the **REFramework > Smart Difficul
 ## Installation
 
 ### Fluffy Mod Manager (Recommended)
-1. Download `Smart_Difficulty_1.4.9_Fluffy.7z` from **Releases → `v1.4.9`**.
+1. Download `Smart_Difficulty_1.4.10_Fluffy.7z` from **Releases → `v1.4.10`**.
 2. Drop it into your Fluffy Mod Manager `Games/DragonsDogma2/Mods/` folder, disable any previous version, and enable **Smart Difficulty**.
 3. Launch *Dragon's Dogma 2*.
 
